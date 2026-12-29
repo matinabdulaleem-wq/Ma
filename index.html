@@ -4,703 +4,338 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10091f">
-<title>MAHSA | A Little World of Magic</title>
+<meta name="theme-color" content="#13091f">
+<title>مهسا | دنیای جادویی</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --pink: #ff9bcf;
-  --pink-light: #ffd5eb;
-  --purple: #aa7cff;
-  --gold: #f8d99b;
-  --white: #fff7fd;
-  --dark: #10091f;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --pink:#ff9ccc;
+ --purple:#bd8aff;
+ --gold:#ffe3a7;
+ --white:#fff5fc;
+}
+body{
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:Vazirmatn,sans-serif;
+ color:var(--white);
+ background:
+ radial-gradient(ellipse at 20% 15%,#54225e66,transparent 45%),
+ radial-gradient(ellipse at 85% 80%,#a13a8a44,transparent 45%),
+ linear-gradient(135deg,#0b0615,#21102e,#10091c);
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{
+ position:absolute;width:3px;height:3px;
+ border-radius:50%;background:white;
+ box-shadow:0 0 12px white,0 0 20px var(--pink);
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.15;transform:scale(.5)}to{opacity:1;transform:scale(1.6)}}
+
+.glow{
+ position:fixed;width:280px;height:280px;
+ border-radius:50%;filter:blur(100px);
+ opacity:.25;pointer-events:none;
+}
+.glow1{background:#d65cff;top:5%;right:-100px}
+.glow2{background:#ff65b6;bottom:0;left:-100px}
+
+.wrapper{position:relative;z-index:2;padding:25px 16px 45px}
+header{
+ max-width:1050px;margin:auto;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:5px;color:#ffd7ed}
+.label{
+ border:1px solid #ffffff30;
+ background:#ffffff0d;padding:8px 15px;
+ border-radius:30px;font-size:11px;color:#e8d2ef;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.hero{
+ min-height:78vh;display:flex;
+ align-items:center;justify-content:center;
+ perspective:1200px;
+}
+.card{
+ width:100%;max-width:850px;
+ text-align:center;padding:65px 25px;
+ border:1px solid #ffffff26;border-radius:35px;
+ background:linear-gradient(145deg,#ffffff19,#ffffff04);
+ backdrop-filter:blur(22px);
+ box-shadow:0 30px 100px #0008,0 0 50px #d77aff12;
+ transition:transform .25s;
+ transform-style:preserve-3d;
+ position:relative;overflow:hidden;
+}
+.card:before{
+ content:"";position:absolute;width:400px;height:400px;
+ top:-250px;right:-100px;
+ background:radial-gradient(circle,#ff91c544,transparent 70%);
+}
+.card:after{
+ content:"";position:absolute;width:350px;height:350px;
+ bottom:-250px;left:-100px;
+ background:radial-gradient(circle,#b47aff33,transparent 70%);
+}
+.intro{position:relative;z-index:2;color:var(--gold);font-size:13px;letter-spacing:2px}
+h1{
+ position:relative;z-index:2;
+ font-size:clamp(65px,14vw,115px);
+ font-weight:800;line-height:1.6;
+ background:linear-gradient(120deg,#fff,#ff9ccc,#e3baff,#ffe3a7,#fff);
+ background-size:300%;
+ color:transparent;background-clip:text;
+ -webkit-background-clip:text;
+ animation:shine 6s linear infinite;
+ text-shadow:0 0 35px #ff9ccc25;
+}
+@keyframes shine{to{background-position:300%}}
+
+.subtitle{position:relative;z-index:2;color:#e8d8f0;font-weight:300;font-size:16px}
+.divider{
+ position:relative;z-index:2;
+ display:flex;align-items:center;justify-content:center;
+ gap:15px;margin:30px 0;color:var(--pink);font-size:25px;
+}
+.divider span{width:65px;height:1px;background:linear-gradient(90deg,transparent,var(--pink))}
+.poem{
+ position:relative;z-index:2;
+ max-width:570px;margin:auto;padding:25px 15px;
+ border:1px solid #ffffff16;border-radius:22px;
+ background:#ffffff09;
+ line-height:2.7;font-size:17px;font-weight:300;
+ color:#f9eafa;
+}
+.poem strong{color:#ffc9e4;font-weight:700}
+
+.buttons{
+ position:relative;z-index:3;
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:12px;margin-top:30px;
+}
+button{
+ font-family:inherit;font-size:13px;font-weight:600;
+ color:white;padding:13px 22px;
+ border-radius:40px;border:1px solid #ffffff35;
+ background:#ffffff13;cursor:pointer;
+ transition:.3s;
+}
+button:hover{transform:translateY(-4px);box-shadow:0 10px 30px #ff91c533}
+.primary{
+ color:#35152c;border:0;
+ background:linear-gradient(120deg,#ffd1e9,#dcbaff);
 }
 
-html {
-  scroll-behavior: smooth;
+.moon{
+ position:fixed;top:15%;right:8%;
+ font-size:45px;color:#ffe8b6;
+ filter:drop-shadow(0 0 20px #ffe8b6aa);
+ animation:moon 5s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes moon{50%{transform:translateY(-15px) rotate(10deg)}}
+
+.orbit{
+ position:fixed;top:20%;left:8%;
+ width:130px;height:130px;border:1px solid #ffb6dc44;
+ border-radius:50%;transform:rotateX(65deg);
+ animation:orbit 12s linear infinite;pointer-events:none;
+}
+@keyframes orbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
+
+.floating{
+ position:fixed;z-index:1;pointer-events:none;
+ animation:float 12s linear forwards;
+ filter:drop-shadow(0 0 9px #ff9ccc88);
+}
+@keyframes float{
+ 0%{transform:translateY(110vh) rotate(0);opacity:0}
+ 10%{opacity:1}
+ 90%{opacity:.7}
+ 100%{transform:translateY(-15vh) rotate(360deg);opacity:0}
 }
 
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: "Vazirmatn", sans-serif;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(151, 75, 180, .25), transparent 40%),
-    radial-gradient(ellipse at 85% 75%, rgba(255, 115, 190, .16), transparent 40%),
-    linear-gradient(135deg, #0b0618, #1d1031 48%, #10091f);
-}
+.heart{animation:heart 1.5s infinite}
+@keyframes heart{50%{transform:scale(1.3)}}
 
-/* پس زمینه ستاره‌ای */
-#stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
+footer{
+ text-align:center;color:#aa91bd;
+ font-size:12px;margin-top:20px;letter-spacing:1px;
 }
+footer span{color:var(--pink)}
 
-.star {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: white;
-  border-radius: 50%;
-  opacity: .7;
-  box-shadow: 0 0 10px white, 0 0 18px var(--pink);
-  animation: twinkle 3s infinite ease-in-out;
+@media(max-width:600px){
+ .wrapper{padding:18px 12px}
+ .hero{min-height:75vh}
+ .card{padding:50px 15px;border-radius:27px}
+ .poem{font-size:15px;line-height:2.5;padding:18px 12px}
+ .moon{font-size:28px;top:10%;right:4%}
+ .orbit{width:80px;height:80px;top:10%;left:4%}
+ .label{font-size:9px}
 }
-
-@keyframes twinkle {
-  0%, 100% { opacity: .15; transform: scale(.6); }
-  50% { opacity: 1; transform: scale(1.5); }
-}
-
-/* هاله‌های نور */
-.glow {
-  position: fixed;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: .25;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.glow.one {
-  background: #d15cff;
-  top: 5%;
-  right: -100px;
-}
-
-.glow.two {
-  background: #ff69b4;
-  bottom: 0;
-  left: -100px;
-}
-
-/* ساختار عمومی */
-.wrapper {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-height: 100vh;
-  padding: 25px 18px 60px;
-}
-
-.topbar {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: var(--pink-light);
-  text-shadow: 0 0 18px rgba(255, 155, 207, .5);
-}
-
-.top-label {
-  font-size: 12px;
-  color: #d8c5e8;
-  border: 1px solid rgba(255,255,255,.15);
-  background: rgba(255,255,255,.05);
-  padding: 8px 15px;
-  border-radius: 30px;
-  backdrop-filter: blur(10px);
-}
-
-/* بخش اصلی */
-.hero {
-  max-width: 1100px;
-  min-height: 650px;
-  margin: 35px auto 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1200px;
-}
-
-.main-card {
-  position: relative;
-  width: 100%;
-  max-width: 850px;
-  padding: 75px 25px;
-  text-align: center;
-  border-radius: 35px;
-  overflow: hidden;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.025));
-  border: 1px solid rgba(255,255,255,.16);
-  backdrop-filter: blur(22px);
-  box-shadow:
-    0 30px 100px rgba(0,0,0,.45),
-    inset 0 1px 1px rgba(255,255,255,.2),
-    0 0 50px rgba(214,130,255,.08);
-  transform-style: preserve-3d;
-  transition: transform .25s ease;
-}
-
-.main-card::before {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(255,130,203,.22), transparent 70%);
-  top: -250px;
-  right: -100px;
-  pointer-events: none;
-}
-
-.main-card::after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(166,113,255,.2), transparent 70%);
-  bottom: -220px;
-  left: -80px;
-  pointer-events: none;
-}
-
-.small-title {
-  position: relative;
-  z-index: 2;
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  margin-bottom: 22px;
-  animation: fadeUp 1s both;
-}
-
-.name {
-  position: relative;
-  z-index: 2;
-  font-size: clamp(55px, 12vw, 105px);
-  font-weight: 800;
-  line-height: 1.5;
-  color: transparent;
-  background: linear-gradient(
-    120deg,
-    #fff4fb,
-    #ff9bcf,
-    #e4c4ff,
-    #f8d99b,
-    #fff4fb
-  );
-  background-size: 300% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  text-shadow: 0 0 35px rgba(255,155,207,.18);
-  animation: shine 6s linear infinite, fadeUp 1.2s both;
-}
-
-@keyframes shine {
-  to { background-position: 300% center; }
-}
-
-.subtitle {
-  position: relative;
-  z-index: 2;
-  color: #e7d6ef;
-  font-size: clamp(14px, 3vw, 18px);
-  font-weight: 300;
-  margin-top: 12px;
-  animation: fadeUp 1.5s both;
-}
-
-.ornament {
-  position: relative;
-  z-index: 2;
-  margin: 35px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  color: var(--pink);
-}
-
-.ornament span {
-  width: 65px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--pink));
-}
-
-.ornament span:last-child {
-  transform: rotate(180deg);
-}
-
-.heart {
-  font-size: 22px;
-  filter: drop-shadow(0 0 12px #ff8ac5);
-  animation: heartbeat 1.6s infinite;
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.25); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.18); }
-}
-
-.poem {
-  position: relative;
-  z-index: 2;
-  max-width: 570px;
-  margin: 0 auto;
-  padding: 25px;
-  line-height: 2.5;
-  font-size: clamp(15px, 3vw, 19px);
-  font-weight: 300;
-  color: #f7eafa;
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 22px;
-  box-shadow: inset 0 0 30px rgba(255,255,255,.025);
-  animation: fadeUp 1.8s both;
-}
-
-.poem .highlight {
-  color: var(--pink-light);
-  font-weight: 600;
-  text-shadow: 0 0 15px rgba(255,155,207,.35);
-}
-
-/* دکمه‌ها */
-.buttons {
-  position: relative;
-  z-index: 3;
-  margin-top: 33px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.action-btn {
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: white;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 40px;
-  padding: 13px 23px;
-  cursor: pointer;
-  transition: .3s ease;
-  background: rgba(255,255,255,.09);
-  backdrop-filter: blur(12px);
-}
-
-.action-btn:hover {
-  transform: translateY(-5px);
-  border-color: var(--pink);
-  background: rgba(255,155,207,.18);
-  box-shadow: 0 10px 30px rgba(255,100,180,.18);
-}
-
-.action-btn.primary {
-  color: #2a1027;
-  background: linear-gradient(120deg, #ffd5eb, #e2b8ff);
-  border: none;
-  box-shadow: 0 8px 30px rgba(255,155,207,.2);
-}
-
-.action-btn.primary:hover {
-  box-shadow: 0 12px 40px rgba(255,155,207,.4);
-}
-
-/* گل و پروانه‌های شناور */
-.float-item {
-  position: fixed;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  animation: floatUp linear infinite;
-  filter: drop-shadow(0 0 8px rgba(255,170,220,.5));
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(110vh) rotate(0deg) scale(.7);
-    opacity: 0;
-  }
-  10% { opacity: .9; }
-  85% { opacity: .7; }
-  100% {
-    transform: translateY(-15vh) rotate(360deg) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* تزئینات سه‌بعدی */
-.orbit {
-  position: absolute;
-  width: 155px;
-  height: 155px;
-  left: 7%;
-  top: 12%;
-  border: 1px solid rgba(255,200,230,.2);
-  border-radius: 50%;
-  transform: rotateX(65deg) rotateZ(-20deg);
-  box-shadow: 0 0 35px rgba(255,150,210,.12);
-  animation: orbit 12s linear infinite;
-  pointer-events: none;
-}
-
-.orbit::before {
-  content: "✦";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  color: var(--gold);
-  font-size: 22px;
-  text-shadow: 0 0 15px var(--gold);
-}
-
-@keyframes orbit {
-  to { transform: rotateX(65deg) rotateZ(340deg); }
-}
-
-.moon {
-  position: absolute;
-  right: 9%;
-  top: 15%;
-  font-size: 45px;
-  color: #ffe9b1;
-  filter: drop-shadow(0 0 25px rgba(255,230,170,.65));
-  animation: moonFloat 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes moonFloat {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-17px) rotate(8deg); }
-}
-
-/* فوتر */
-.footer {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  margin-top: 20px;
-  color: #a995bc;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.footer .sparkle {
-  color: var(--pink);
-  padding: 0 5px;
-}
-
-/* انیمیشن ورود */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* افکت نشانگر */
-.spark {
-  position: fixed;
-  z-index: 999;
-  pointer-events: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ffd3ed;
-  box-shadow: 0 0 12px #ff91cb;
-  animation: sparkOut .7s forwards;
-}
-
-@keyframes sparkOut {
-  to {
-    transform: translateY(-25px) scale(0);
-    opacity: 0;
-  }
-}
-
-/* موبایل */
-@media (max-width: 600px) {
-  .wrapper { padding: 18px 13px 35px; }
-  .hero { min-height: 75vh; margin-top: 15px; }
-  .main-card { padding: 55px 17px; border-radius: 27px; }
-  .poem { padding: 20px 14px; line-height: 2.3; }
-  .moon { font-size: 28px; right: 5%; top: 10%; }
-  .orbit { width: 90px; height: 90px; left: 3%; top: 8%; }
-  .top-label { font-size: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 
 <body>
 
-<!-- موزیک پس‌زمینه -->
-<audio id="backgroundMusic" autoplay loop preload="auto">
-  <source src="./music.mp3" type="audio/mpeg">
+<audio id="music" loop preload="auto">
+ <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
 <div id="stars"></div>
-<div class="glow one"></div>
-<div class="glow two"></div>
-
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
 <div class="moon">☾</div>
 <div class="orbit"></div>
 
 <div class="wrapper">
+<header>
+ <div class="logo">مـهــســا ♡</div>
+ <div class="label">✧ دنیای جادویی مهسا ✧</div>
+</header>
 
-  <header class="topbar">
-    <div class="brand">M A H S A</div>
-    <div class="top-label">✧ A LITTLE WORLD OF MAGIC ✧</div>
-  </header>
+<main class="hero">
+<section class="card" id="card">
 
-  <main class="hero">
-    <section class="main-card" id="mainCard">
+ <div class="intro">✧ به دنیای زیبای مهسا خوش آمدی ✧</div>
 
-      <div class="small-title">✧ WELCOME TO YOUR MAGIC WORLD ✧</div>
+ <h1>مهسا</h1>
 
-      <h1 class="name">MAHSA</h1>
+ <div class="subtitle">یک نام، هزاران حس زیبا...</div>
 
-      <p class="subtitle">
-        دنیایی کوچک، پر از نور، خیال و زیبایی
-      </p>
+ <div class="divider">
+  <span></span>
+  <div class="heart">♡</div>
+  <span></span>
+ </div>
 
-      <div class="ornament">
-        <span></span>
-        <div class="heart">♡</div>
-        <span></span>
-      </div>
+ <div class="poem">
+  مهسا...
+  <br>
+  مثل ماه، آرام و روشن،
+  <br>
+  مثل ستاره، درخشان در دل شب؛
+  <br>
+  میان هزاران قصه و هزاران خیال،
+  <br>
+  <strong>نام تو زیباترین شعر این شب است.</strong>
+  <br>
+  ✨ یک دنیا زیبایی در یک نام ✨
+ </div>
 
-      <div class="poem">
-        <span class="highlight">ماهسا...</span>
-        <br>
-        مثل ماه، آرام و روشن،
-        <br>
-        مثل ستاره، دور از تاریکی؛
-        <br>
-        در میان هزاران قصه،
-        <br>
-        نام تو زیباترین شعر این شب است.
-        <br>
-        <span class="highlight">✨ فقط یک نام، یک دنیا زیبایی ✨</span>
-      </div>
+ <div class="buttons">
+  <button class="primary" id="voice">♡ شنیدن نام مهسا</button>
+  <button id="musicBtn">♫ پخش موزیک</button>
+  <button id="magic">✨ جادوی بیشتر</button>
+ </div>
 
-      <div class="buttons">
+</section>
+</main>
 
-        <button class="action-btn primary" id="voiceBtn">
-          ♡ شنیدن نام مهسا
-        </button>
-
-        <button class="action-btn" id="musicBtn">
-          ♪ پخش موزیک
-        </button>
-
-        <button class="action-btn" id="magicBtn">
-          ✨ جادوی بیشتر
-        </button>
-
-      </div>
-
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span class="sparkle">✦</span>
-    MADE WITH MAGIC
-    <span class="sparkle">♡</span>
-    MAHSA
-    <span class="sparkle">✦</span>
-  </footer>
-
+<footer>
+ <span>✦</span> ساخته‌شده با جادوی خیال <span>♡</span> مهسا <span>✦</span>
+</footer>
 </div>
 
 <script>
-/* ساخت ستاره‌ها */
-const stars = document.getElementById("stars");
-
-for (let i = 0; i < 100; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.animationDelay = Math.random() * 4 + "s";
-  star.style.animationDuration = (2 + Math.random() * 4) + "s";
-  const size = 1 + Math.random() * 3;
-  star.style.width = size + "px";
-  star.style.height = size + "px";
-  stars.appendChild(star);
+/* ستاره‌ها */
+const stars=document.getElementById("stars");
+for(let i=0;i<110;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ s.style.animationDuration=(2+Math.random()*4)+"s";
+ const size=1+Math.random()*3;
+ s.style.width=size+"px";s.style.height=size+"px";
+ stars.appendChild(s);
 }
 
-/* گل‌ها و پروانه‌های شناور */
-const floatingItems = ["🌸", "🦋", "✨", "🌷", "♡", "✧", "🌺"];
-
-function createFloatingItem() {
-  const item = document.createElement("div");
-  item.className = "float-item";
-  item.textContent = floatingItems[
-    Math.floor(Math.random() * floatingItems.length)
-  ];
-
-  item.style.left = Math.random() * 100 + "%";
-  item.style.fontSize = (14 + Math.random() * 19) + "px";
-  item.style.animationDuration = (8 + Math.random() * 13) + "s";
-
-  document.body.appendChild(item);
-
-  setTimeout(() => item.remove(), 22000);
+/* گل و پروانه */
+const symbols=["🌸","🦋","✨","🌷","♡","🌺","💫","🌼"];
+function floatItem(){
+ const el=document.createElement("div");
+ el.className="floating";
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=Math.random()*100+"%";
+ el.style.fontSize=(15+Math.random()*20)+"px";
+ el.style.animationDuration=(8+Math.random()*12)+"s";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),21000);
 }
-
-setInterval(createFloatingItem, 650);
+setInterval(floatItem,700);
 
 /* موزیک */
-const music = document.getElementById("backgroundMusic");
-const musicBtn = document.getElementById("musicBtn");
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+music.volume=.28;
 
-music.volume = 0.28;
-
-async function startMusic() {
-  try {
-    await music.play();
-    musicBtn.textContent = "♫ توقف موزیک";
-  } catch (error) {
-    musicBtn.textContent = "♪ پخش موزیک";
-  }
+async function playMusic(){
+ try{
+  await music.play();
+  musicBtn.textContent="♫ توقف موزیک";
+ }catch(e){
+  musicBtn.textContent="♫ پخش موزیک";
+ }
 }
-
-musicBtn.addEventListener("click", async () => {
-  if (music.paused) {
-    await startMusic();
-  } else {
-    music.pause();
-    musicBtn.textContent = "♪ پخش موزیک";
-  }
+musicBtn.addEventListener("click",()=>{
+ if(music.paused)playMusic();
+ else{
+  music.pause();
+  musicBtn.textContent="♫ پخش موزیک";
+ }
 });
 
-/* تلاش برای پخش خودکار؛ ممکن است مرورگر اجازه ندهد */
-window.addEventListener("load", () => {
-  startMusic();
+/* صدای فانتزی */
+document.getElementById("voice").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance("سلام مهسا");
+ msg.lang="fa-IR";
+ msg.rate=.82;
+ msg.pitch=1.5;
+ msg.volume=1;
+ speechSynthesis.speak(msg);
 });
 
-/* شروع موزیک با اولین لمس صفحه */
-document.addEventListener("pointerdown", (event) => {
-  if (event.target.closest("#musicBtn")) return;
-
-  if (music.paused) {
-    startMusic();
-  }
-}, { once: true });
-
-/* صدای فانتزی برای گفتن نام ماهسا */
-const voiceBtn = document.getElementById("voiceBtn");
-
-voiceBtn.addEventListener("click", () => {
-  if (!("speechSynthesis" in window)) {
-    alert("مرورگر شما از پخش صدا پشتیبانی نمی‌کند.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const message = new SpeechSynthesisUtterance("سلام ماهسا");
-
-  message.lang = "fa-IR";
-  message.rate = 0.85;
-  message.pitch = 1.45;
-  message.volume = 1;
-
-  const voices = window.speechSynthesis.getVoices();
-  const persianVoice = voices.find(v =>
-    v.lang.toLowerCase().startsWith("fa")
-  );
-
-  if (persianVoice) {
-    message.voice = persianVoice;
-  }
-
-  window.speechSynthesis.speak(message);
+/* جادوی بیشتر */
+document.getElementById("magic").addEventListener("click",()=>{
+ for(let i=0;i<35;i++){
+  setTimeout(floatItem,i*60);
+ }
+ const card=document.getElementById("card");
+ card.animate([
+  {transform:"scale(1)"},
+  {transform:"scale(1.025)"},
+  {transform:"scale(1)"}
+ ],{duration:700});
 });
 
-/* افکت جادویی */
-const magicBtn = document.getElementById("magicBtn");
+/* شروع موزیک با اولین لمس */
+document.addEventListener("pointerdown",()=>{
+ if(music.paused)playMusic();
+},{once:true});
 
-magicBtn.addEventListener("click", () => {
-  for (let i = 0; i < 35; i++) {
-    setTimeout(createFloatingItem, i * 45);
-  }
-
-  const card = document.getElementById("mainCard");
-  card.animate([
-    { transform: "scale(1)" },
-    { transform: "scale(1.025)" },
-    { transform: "scale(1)" }
-  ], {
-    duration: 700,
-    easing: "ease-in-out"
-  });
+/* افکت سه‌بعدی کارت */
+const card=document.getElementById("card");
+card.addEventListener("pointermove",e=>{
+ if(innerWidth<700)return;
+ const r=card.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width;
+ const y=(e.clientY-r.top)/r.height;
+ card.style.transform=`rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*7}deg)`;
 });
-
-/* رد نور پشت نشانگر موس */
-let lastSpark = 0;
-
-document.addEventListener("pointermove", (event) => {
-  const now = Date.now();
-
-  if (now - lastSpark < 35) return;
-  lastSpark = now;
-
-  const spark = document.createElement("span");
-  spark.className = "spark";
-  spark.style.left = event.clientX + "px";
-  spark.style.top = event.clientY + "px";
-
-  document.body.appendChild(spark);
-
-  setTimeout(() => spark.remove(), 750);
-});
-
-/* افکت سه‌بعدی کارت در کمپیوتر */
-const card = document.getElementById("mainCard");
-
-card.addEventListener("pointermove", (event) => {
-  if (window.innerWidth < 700) return;
-
-  const rect = card.getBoundingClientRect();
-
-  const x = (event.clientX - rect.left) / rect.width;
-  const y = (event.clientY - rect.top) / rect.height;
-
-  const rotateY = (x - .5) * 7;
-  const rotateX = (.5 - y) * 7;
-
-  card.style.transform =
-    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-});
-
-card.addEventListener("pointerleave", () => {
-  card.style.transform = "rotateX(0deg) rotateY(0deg)";
+card.addEventListener("pointerleave",()=>{
+ card.style.transform="rotateX(0) rotateY(0)";
 });
 </script>
 
