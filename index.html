@@ -1,350 +1,575 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مهسا | دنیای جادویی</title>
+<meta name="theme-color" content="#130719">
+<title>برای مهسا | یک دنیای خاص</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
  min-height:100vh;
- overflow:hidden;
- background:radial-gradient(ellipse at top,#421344,#13091f 55%,#03020a);
+ background:#090511;
  color:white;
- font-family:Tahoma,sans-serif;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ overflow-x:hidden;
 }
 
-.stars{
+body:before{
+ content:"";
  position:fixed;
  inset:0;
- pointer-events:none;
- background-image:
- radial-gradient(2px 2px at 20% 30%,#fff,transparent),
- radial-gradient(2px 2px at 70% 20%,#ffc5ef,transparent),
- radial-gradient(2px 2px at 40% 80%,#fff,transparent),
- radial-gradient(2px 2px at 90% 70%,#ffb8e8,transparent);
- background-size:190px 170px;
- animation:twinkle 4s infinite alternate;
+ z-index:-3;
+ background:
+ radial-gradient(ellipse at 50% 20%,#68204e 0%,transparent 45%),
+ radial-gradient(ellipse at 10% 80%,#32134b 0%,transparent 45%),
+ linear-gradient(145deg,#090511,#1c0925 55%,#090511);
+}
+
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+.star{
+ position:absolute;width:2px;height:2px;
+ background:white;border-radius:50%;
+ box-shadow:0 0 9px white;
+ animation:twinkle 3s infinite alternate;
 }
 
 @keyframes twinkle{
- from{opacity:.3}
- to{opacity:1}
+ from{opacity:.15;transform:scale(.5)}
+ to{opacity:1;transform:scale(1.6)}
 }
 
-.moon{
- position:fixed;
- top:8%;
- right:12%;
- width:75px;
- height:75px;
- border-radius:50%;
- background:#ffe5fa;
- box-shadow:0 0 35px #ffb8ed,0 0 90px #e85acb;
-}
+header{padding:25px 20px;text-align:center}
 
-.container{
- position:relative;
- z-index:2;
- width:min(90%,650px);
- padding:55px 20px;
- border:1px solid #ffffff25;
- border-radius:30px;
- background:#ffffff0b;
- backdrop-filter:blur(12px);
- box-shadow:0 0 60px #c52c9a22;
-}
+.logo{font-size:12px;letter-spacing:3px;color:#ffd0ec}
 
-.small{
- color:#e8b6db;
- letter-spacing:4px;
- font-size:12px;
-}
-
-h1{
- font-size:clamp(75px,19vw,130px);
- margin:28px 0;
- color:#fff0fa;
- text-shadow:0 0 12px #ff9de6,
- 0 0 40px #ff43c8,0 0 90px #b52aff;
- cursor:pointer;
- transition:.4s;
-}
-
-h1:hover{
- transform:scale(1.1);
- text-shadow:0 0 25px #fff,0 0 70px #ff43c8;
-}
-
-.poem{
- color:#f2d9ec;
- line-height:2.4;
- font-size:15px;
- margin:15px auto 25px;
-}
-
-button{
- border:1px solid #ffb7e7;
- background:#ffffff12;
- color:white;
- padding:13px 20px;
- border-radius:30px;
- margin:6px;
- cursor:pointer;
- font-size:13px;
- transition:.3s;
-}
-
-button:hover{
- background:#d83ca2;
- box-shadow:0 0 25px #ff65d1;
-}
-
-.hint{
- font-size:11px;
- color:#c9a8c5;
- margin-top:17px;
-}
-
-.flower{
- position:fixed;
- font-size:24px;
- pointer-events:none;
- animation:float 8s linear infinite;
- opacity:.8;
-}
-
-@keyframes float{
- 0%{transform:translateY(110vh) rotate(0)}
- 100%{transform:translateY(-15vh) rotate(360deg)}
-}
-
-/* صفحه انفجار نام مهسا */
-
-#magic{
- position:fixed;
- inset:0;
- z-index:10;
- display:none;
+.hero{
+ min-height:90vh;
+ display:flex;
  align-items:center;
  justify-content:center;
- flex-direction:column;
- background:radial-gradient(circle,#64164e,#170821 65%,#03020a);
+ padding:30px 18px 70px;
+}
+
+.main-card{
+ position:relative;
+ width:min(100%,720px);
+ padding:45px 22px;
+ text-align:center;
+ border:1px solid #ffb5e933;
+ border-radius:35px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ backdrop-filter:blur(16px);
+ box-shadow:0 0 70px #d72c9c22,inset 0 0 35px #ffb0df08;
  overflow:hidden;
 }
 
-#magic.show{
- display:flex;
+.main-card:before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ background:#ff4fba;
+ filter:blur(130px);
+ opacity:.2;top:-100px;left:25%;
 }
 
-.letters{
- font-size:clamp(80px,22vw,150px);
- font-weight:bold;
- color:white;
- text-shadow:
- 0 0 25px #ff8cdd,
- 0 0 65px #ff39c5,
- 0 0 110px #ff00a8;
- opacity:0;
- transform:scale(.1) rotate(-180deg);
- animation:letterPop 1.5s .3s forwards;
+.subtitle{position:relative;color:#f5c6e6;font-size:14px}
+
+h1{
+ position:relative;
+ display:inline-block;
+ font-size:clamp(75px,17vw,135px);
+ font-weight:900;
+ margin:20px 0;
+ cursor:pointer;
+ background:linear-gradient(110deg,#ffb6ec,#ff4dba,#d9a1ff,#fff0b5,#ff73c9,#c9a0ff,#ffb6ec);
+ background-size:300% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 12px #ff58c9) drop-shadow(0 0 30px #b52aff);
+ animation:nameColors 5s linear infinite,nameFloat 3s ease-in-out infinite;
 }
 
-@keyframes letterPop{
- 0%{
-  opacity:0;
-  transform:scale(.1) rotate(-180deg);
-  filter:blur(20px);
- }
- 55%{
-  opacity:1;
-  transform:scale(1.5) rotate(12deg);
-  filter:blur(0);
- }
- 75%{
-  transform:scale(.85) rotate(-5deg);
- }
- 100%{
-  opacity:1;
-  transform:scale(1) rotate(0);
- }
+@keyframes nameColors{to{background-position:300% center}}
+@keyframes nameFloat{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-7px) scale(1.035)}
 }
 
-.bigHeart{
- font-size:85px;
- margin-top:25px;
- opacity:0;
- animation:heart .8s 1.8s forwards;
- filter:drop-shadow(0 0 25px #ff54d2);
+.tagline{color:#ffd4ef;font-size:14px;margin-bottom:25px}
+
+.heart-scene{
+ position:relative;height:180px;
+ display:flex;align-items:center;justify-content:center;
+ margin:15px 0;
 }
 
-@keyframes heart{
- to{
-  opacity:1;
-  transform:scale(1.2);
- }
+.heart{
+ font-size:110px;cursor:pointer;
+ filter:drop-shadow(0 0 18px #ff4caa) drop-shadow(0 0 40px #d52b9c);
+ animation:heartbeat 1.7s infinite;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.16)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.1)}
+}
+
+.orbit{
+ position:absolute;width:170px;height:170px;
+ border:1px solid #ff9bdc55;border-radius:50%;
+ animation:rotate 12s linear infinite;pointer-events:none;
+}
+
+.orbit:before{
+ content:"✦";position:absolute;top:10px;left:22px;
+ color:#ffe5a9;font-size:20px;
+}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+.poem{
+ max-width:520px;margin:15px auto 25px;
+ line-height:2.5;color:#f9dced;font-size:15px;
+}
+
+.poem strong{color:#ffb4e6}
+
+.divider{
+ width:100px;height:1px;margin:20px auto;
+ background:linear-gradient(90deg,transparent,#ffb4e6,transparent);
+}
+
+.actions{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:10px;margin-top:25px;
+}
+
+button{
+ font-family:inherit;padding:12px 20px;
+ border-radius:30px;color:white;
+ border:1px solid #ffb2df88;
+ background:#ffffff12;cursor:pointer;transition:.3s;
+}
+
+button:hover{
+ background:#d82b91;
+ box-shadow:0 0 25px #ff56c4;
+ transform:translateY(-3px);
+}
+
+button:active{transform:scale(.94)}
+
+.special-button{
+ border-color:#e9b2ff;
+ background:linear-gradient(110deg,#9b36a5aa,#e83d9aaa);
+ box-shadow:0 0 18px #d84bff22;
+}
+
+.hint{margin-top:20px;color:#d8b5d2;font-size:11px}
+
+.message-section{
+ margin:35px auto 10px;
+ padding:24px 18px;
+ max-width:550px;
+ border:1px solid #ffb5e933;
+ border-radius:25px;
+ background:linear-gradient(135deg,#ffffff0d,#ffffff04);
+}
+
+.message-section .small-title{
+ color:#f7b7e1;font-size:12px;margin-bottom:15px;
+}
+
+.message-section p{
+ color:#f9e2f1;font-size:14px;line-height:2.5;
+}
+
+.signature{
+ margin-top:18px;color:#ffb7e5;font-size:13px;
+}
+
+.memories{
+ margin:30px auto 10px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+
+.memory{
+ padding:17px 7px;
+ border-radius:18px;
+ border:1px solid #ffb5e922;
+ background:#ffffff09;
+}
+
+.memory .emoji{font-size:25px;margin-bottom:8px}
+.memory .label{font-size:11px;color:#f6c9e6}
+
+footer{text-align:center;padding:25px;color:#cda7c9;font-size:11px}
+
+.floating{
+ position:fixed;bottom:-50px;
+ pointer-events:none;z-index:1;
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 10%{opacity:.9}
+ 90%{opacity:.8}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+/* پیام اختصاصی */
+
+#letter{
+ position:fixed;inset:0;z-index:25;
+ display:none;align-items:center;justify-content:center;
+ padding:20px;
+ background:#090511ed;
+ backdrop-filter:blur(15px);
+}
+
+#letter.show{display:flex}
+
+.letter-card{
+ position:relative;
+ max-width:500px;width:100%;
+ padding:35px 24px;
+ text-align:center;
+ border-radius:28px;
+ border:1px solid #ff9bdc66;
+ background:linear-gradient(145deg,#3a1740,#180d25);
+ box-shadow:0 0 70px #e93bb744;
+ animation:letterIn .6s ease;
+}
+
+@keyframes letterIn{
+ from{opacity:0;transform:translateY(35px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.letter-card h2{
+ font-size:27px;
+ color:#ffc2e9;
+ margin-bottom:20px;
+}
+
+.letter-card p{
+ line-height:2.6;
+ color:#ffe8f6;
+ font-size:14px;
+}
+
+.letter-flower{font-size:40px;margin-bottom:15px}
+
+/* صفحه جادویی */
+
+#magic{
+ position:fixed;inset:0;z-index:20;
+ display:none;align-items:center;justify-content:center;
+ flex-direction:column;overflow:hidden;
+ background:radial-gradient(circle at center,#78205e 0%,#310e39 40%,#080410 100%);
+}
+
+#magic.show{display:flex}
+
+.magic-title{font-size:13px;color:#ffe0f4;margin-bottom:30px}
+
+.magic-name{
+ font-size:clamp(95px,24vw,175px);
+ font-weight:900;
+ background:linear-gradient(110deg,#fff0b5,#ff71d0,#c9a0ff,#fff0b5);
+ background-size:300% auto;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 20px white) drop-shadow(0 0 50px #ff55c8) drop-shadow(0 0 100px #d400ff);
+ animation:explodeName 1.8s cubic-bezier(.2,.8,.2,1) forwards,magicColors 4s linear infinite;
+}
+
+@keyframes magicColors{to{background-position:300% center}}
+
+@keyframes explodeName{
+ 0%{opacity:0;transform:scale(.05) rotate(-25deg);filter:blur(25px)}
+ 45%{opacity:1;transform:scale(1.45) rotate(8deg);filter:blur(0)}
+ 65%{transform:scale(.85) rotate(-5deg)}
+ 100%{opacity:1;transform:scale(1) rotate(0)}
+}
+
+.magic-heart{
+ font-size:90px;margin-top:12px;opacity:0;
+ animation:heartAppear 1s 1.1s forwards;
+ filter:drop-shadow(0 0 30px #ff56cb);
+}
+
+@keyframes heartAppear{to{opacity:1;transform:scale(1.2)}}
+
+.magic-quote{
+ color:#ffe3f3;font-size:14px;margin-top:25px;
+ opacity:0;animation:heartAppear 1s 2s forwards;
 }
 
 .particle{
- position:fixed;
- left:50%;
- top:50%;
- font-size:24px;
- pointer-events:none;
- animation:burst 2.5s ease-out forwards;
+ position:fixed;left:50%;top:50%;
+ pointer-events:none;font-size:23px;
+ animation:burst 3s ease-out forwards;
 }
 
 @keyframes burst{
- from{
-  transform:translate(0,0) scale(.2);
-  opacity:1;
- }
- to{
-  transform:translate(var(--x),var(--y)) rotate(500deg) scale(1.5);
-  opacity:0;
- }
+ from{transform:translate(0,0) scale(.1) rotate(0);opacity:1}
+ to{transform:translate(var(--x),var(--y)) scale(1.6) rotate(500deg);opacity:0}
 }
 
-.close{
- position:absolute;
- bottom:35px;
-}
+.close{position:absolute;bottom:30px}
 
+@media(max-width:480px){
+ .main-card{padding:35px 15px}
+ .poem{font-size:13px}
+ .heart{font-size:90px}
+ .heart-scene{height:150px}
+ .orbit{width:140px;height:140px}
+ .memories{gap:6px}
+ .memory{padding:14px 4px}
+ .memory .label{font-size:10px}
+}
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-<div class="moon"></div>
+<div id="stars"></div>
 
-<div class="container">
+<header>
+ <div class="logo">✦ دنیای جادویی مهسا ✦</div>
+</header>
 
- <div class="small">✦ A LITTLE WORLD OF MAGIC ✦</div>
+<main class="hero">
+<section class="main-card">
+
+ <div class="subtitle">یک نام، هزار احساس</div>
 
  <h1 onclick="startMagic()">مهسا</h1>
 
+ <div class="tagline">بعضی نام‌ها فراموش نمی‌شوند...</div>
+
+ <div class="heart-scene">
+  <div class="orbit"></div>
+  <div class="heart" onclick="heartTouch()">💗</div>
+ </div>
+
+ <div class="divider"></div>
+
  <div class="poem">
-  بعضی نام‌ها فقط یک نام نیستند؛<br>
-  دنیایی از زیبایی و خاطره‌اند...<br>
-  و مهسا، یکی از همان نام‌هاست. ✨
+  مهسا...<br>
+  تو را نمی‌شود در چند حرف خلاصه کرد؛<br>
+  بعضی نام‌ها شبیه ستاره‌اند،<br>
+  حتی در تاریکی هم <strong>می‌درخشند.</strong><br><br>
+  اگر دنیا هزار رنگ داشته باشد،<br>
+  نام تو برای من یک دنیای جداست؛<br>
+  دنیایی از گل، نور، خیال و زیبایی... ✨
  </div>
 
- <button onclick="toggleMusic()">♫ پخش / توقف موزیک</button>
+ <div class="divider"></div>
 
- <button onclick="playVoice()">♡ شنیدن نام مهسا</button>
-
- <button onclick="startMagic()">✧ جادوی نام ✧</button>
-
- <div class="hint">
-  برای دیدن جادوی نام، روی مهسا کلیک کن
+ <div class="actions">
+  <button onclick="toggleMusic()">♫ پخش آهنگ</button>
+  <button onclick="playVoice()">♡ شنیدن نام مهسا</button>
+  <button onclick="startMagic()">✨ جادوی نام مهسا</button>
+  <button class="special-button" onclick="openLetter()">💌 یک پیام از طرف من</button>
  </div>
 
-</div>
+ <div class="hint">روی نام یا قلب مهسا لمس کن تا جادویش را ببینی</div>
 
-<audio id="music" loop src="./music.mp3"></audio>
+ <div class="message-section">
+  <div class="small-title">✦ چند حرف از دل ✦</div>
+  <p>
+   شاید نتوانم تمام حرف‌هایم را در یک جمله بگویم،
+   اما خواستم یک گوشه از این دنیا را به نام تو بسازم.
+   تا وقتی این صفحه را می‌بینی، یادت باشد که
+   بعضی آدم‌ها با حضورشان، دنیا را قشنگ‌تر می‌سازند.
+  </p>
+  <div class="signature">با بهترین آرزوها برای تو 🌷</div>
+ </div>
+
+ <div class="memories">
+  <div class="memory">
+   <div class="emoji">🌸</div>
+   <div class="label">زیبایی</div>
+  </div>
+  <div class="memory">
+   <div class="emoji">✨</div>
+   <div class="label">درخشش</div>
+  </div>
+  <div class="memory">
+   <div class="emoji">💗</div>
+   <div class="label">احساس</div>
+  </div>
+ </div>
+
+</section>
+</main>
+
+<footer>✦ یک صفحه، یک نام، هزار خاطره ✦</footer>
+
+<audio id="music" src="./music.mp3" loop></audio>
 <audio id="voice" src="./mahsa-voice.mp3"></audio>
 
+<!-- پیام اختصاصی -->
+
+<div id="letter">
+ <div class="letter-card">
+  <div class="letter-flower">🌷</div>
+  <h2>برای مهسا...</h2>
+  <p>
+   این صفحه شاید فقط چند خط نوشته و چند رنگ باشد،
+   اما هر گوشه‌اش با یک فکر ساخته شده است.<br><br>
+   خواستم چیزی متفاوت داشته باشی؛
+   چیزی که وقتی بازش می‌کنی، لبخند بر لبانت بیاید.<br><br>
+   امیدوارم همیشه دلت آرام،
+   روزگارت روشن و لبخندت ماندگار باشد.<br><br>
+   تو لایق قشنگ‌ترین اتفاق‌های زندگی هستی. 💗
+  </p>
+  <div style="margin-top:20px;color:#ffb7e5">✦ با آرزوی خوشبختی ✦</div>
+  <button style="margin-top:25px" onclick="closeLetter()">بستن پیام</button>
+ </div>
+</div>
+
+<!-- صفحه جادویی -->
+
 <div id="magic">
-
- <div class="small">✦ A NAME FULL OF MAGIC ✦</div>
-
- <!-- نام بدون فاصله -->
- <div class="letters">مهسا</div>
-
- <div class="bigHeart">💗</div>
-
- <button class="close" onclick="closeMagic()">
-  بازگشت ✧
- </button>
-
+ <div class="magic-title">✦ یک نام خاص ✦</div>
+ <div class="magic-name">مهسا</div>
+ <div class="magic-heart">💖</div>
+ <div class="magic-quote">بعضی نام‌ها در قلب می‌مانند...</div>
+ <button class="close" onclick="closeMagic()">بازگشت به صفحه ✧</button>
 </div>
 
 <script>
 
+/* ستاره‌ها */
+
+const starBox=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+ const star=document.createElement("i");
+ star.className="star";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.animationDelay=Math.random()*4+"s";
+ star.style.animationDuration=(2+Math.random()*4)+"s";
+ starBox.appendChild(star);
+}
+
+/* گل و پروانه */
+
+function createFloating(){
+ const items=["🌸","🌷","🦋","✨","💗","🌹","💫"];
+ const item=document.createElement("div");
+ item.className="floating";
+ item.textContent=items[Math.floor(Math.random()*items.length)];
+ item.style.left=Math.random()*100+"%";
+ item.style.fontSize=(15+Math.random()*20)+"px";
+ item.style.animationDuration=(8+Math.random()*9)+"s";
+ document.body.appendChild(item);
+ setTimeout(()=>item.remove(),18000);
+}
+
+setInterval(createFloating,650);
+
+/* لرزش موبایل */
+
+function vibratePhone(pattern=[100,50,150]){
+ if(typeof navigator!=="undefined" && typeof navigator.vibrate==="function"){
+  navigator.vibrate(pattern);
+ }
+}
+
+/* قلب */
+
+function heartTouch(){
+ vibratePhone([80,100,80,100,150]);
+}
+
+/* آهنگ */
+
 const music=document.getElementById("music");
 const voice=document.getElementById("voice");
-const magic=document.getElementById("magic");
 
 function toggleMusic(){
+ vibratePhone([60]);
+
  if(music.paused){
   music.play().catch(()=>{
-   alert("برای پخش موزیک دوباره کلیک کن.");
+   alert("فایل music.mp3 را کنار index.html آپلود کن.");
   });
  }else{
   music.pause();
  }
 }
 
+/* صدا */
+
 function playVoice(){
+ vibratePhone([70,40,100]);
  voice.currentTime=0;
  voice.play().catch(()=>{
   alert("فایل mahsa-voice.mp3 را کنار index.html آپلود کن.");
  });
 }
 
-function startMagic(){
+/* پیام اختصاصی */
 
+const letter=document.getElementById("letter");
+
+function openLetter(){
+ vibratePhone([80,50,120]);
+ letter.classList.add("show");
+}
+
+function closeLetter(){
+ vibratePhone([50]);
+ letter.classList.remove("show");
+}
+
+/* جادوی نام */
+
+const magic=document.getElementById("magic");
+
+function startMagic(){
+ vibratePhone([100,60,180,60,300]);
  magic.classList.remove("show");
  void magic.offsetWidth;
  magic.classList.add("show");
 
  setTimeout(()=>{
+  const symbols=["💗","💖","✨","🌸","🦋","⭐","💕","🌹","💫","💝"];
 
-  const symbols=["💗","✨","🌸","🦋","⭐","💕","💫"];
-
-  for(let i=0;i<100;i++){
-
+  for(let i=0;i<130;i++){
    const p=document.createElement("div");
-
    p.className="particle";
-
-   p.textContent=symbols[
-    Math.floor(Math.random()*symbols.length)
-   ];
-
-   p.style.setProperty(
-    "--x",(Math.random()*1000-500)+"px"
-   );
-
-   p.style.setProperty(
-    "--y",(Math.random()*1000-500)+"px"
-   );
-
+   p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+   p.style.setProperty("--x",(Math.random()*1200-600)+"px");
+   p.style.setProperty("--y",(Math.random()*1200-600)+"px");
    magic.appendChild(p);
-
-   setTimeout(()=>p.remove(),2700);
+   setTimeout(()=>p.remove(),3100);
   }
-
- },1200);
-
+ },350);
 }
 
 function closeMagic(){
+ vibratePhone([50,40,100]);
  magic.classList.remove("show");
-}
-
-for(let i=0;i<22;i++){
-
- const f=document.createElement("div");
-
- f.className="flower";
-
- f.textContent=["🌸","✨","🦋"][i%3];
-
- f.style.left=Math.random()*100+"%";
-
- f.style.animationDelay=Math.random()*8+"s";
-
- f.style.animationDuration=(6+Math.random()*8)+"s";
-
- document.body.appendChild(f);
 }
 
 </script>
