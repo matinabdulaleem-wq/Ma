@@ -1,342 +1,352 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#13091f">
 <title>مهسا | دنیای جادویی</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
- --pink:#ff9ccc;
- --purple:#bd8aff;
- --gold:#ffe3a7;
- --white:#fff5fc;
-}
+
 body{
  min-height:100vh;
- overflow-x:hidden;
- font-family:Vazirmatn,sans-serif;
- color:var(--white);
- background:
- radial-gradient(ellipse at 20% 15%,#54225e66,transparent 45%),
- radial-gradient(ellipse at 85% 80%,#a13a8a44,transparent 45%),
- linear-gradient(135deg,#0b0615,#21102e,#10091c);
-}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.star{
- position:absolute;width:3px;height:3px;
- border-radius:50%;background:white;
- box-shadow:0 0 12px white,0 0 20px var(--pink);
- animation:twinkle 3s infinite alternate;
-}
-@keyframes twinkle{from{opacity:.15;transform:scale(.5)}to{opacity:1;transform:scale(1.6)}}
-
-.glow{
- position:fixed;width:280px;height:280px;
- border-radius:50%;filter:blur(100px);
- opacity:.25;pointer-events:none;
-}
-.glow1{background:#d65cff;top:5%;right:-100px}
-.glow2{background:#ff65b6;bottom:0;left:-100px}
-
-.wrapper{position:relative;z-index:2;padding:25px 16px 45px}
-header{
- max-width:1050px;margin:auto;
- display:flex;justify-content:space-between;align-items:center;
-}
-.logo{font-size:21px;font-weight:800;letter-spacing:5px;color:#ffd7ed}
-.label{
- border:1px solid #ffffff30;
- background:#ffffff0d;padding:8px 15px;
- border-radius:30px;font-size:11px;color:#e8d2ef;
+ overflow:hidden;
+ background:radial-gradient(ellipse at top,#421344,#13091f 55%,#03020a);
+ color:white;
+ font-family:Tahoma,sans-serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
 }
 
-.hero{
- min-height:78vh;display:flex;
- align-items:center;justify-content:center;
- perspective:1200px;
+.stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+ radial-gradient(2px 2px at 70% 20%,#ffc5ef,transparent),
+ radial-gradient(2px 2px at 40% 80%,#fff,transparent),
+ radial-gradient(2px 2px at 90% 70%,#ffb8e8,transparent);
+ background-size:190px 170px;
+ animation:twinkle 4s infinite alternate;
 }
-.card{
- width:100%;max-width:850px;
- text-align:center;padding:65px 25px;
- border:1px solid #ffffff26;border-radius:35px;
- background:linear-gradient(145deg,#ffffff19,#ffffff04);
- backdrop-filter:blur(22px);
- box-shadow:0 30px 100px #0008,0 0 50px #d77aff12;
- transition:transform .25s;
- transform-style:preserve-3d;
- position:relative;overflow:hidden;
-}
-.card:before{
- content:"";position:absolute;width:400px;height:400px;
- top:-250px;right:-100px;
- background:radial-gradient(circle,#ff91c544,transparent 70%);
-}
-.card:after{
- content:"";position:absolute;width:350px;height:350px;
- bottom:-250px;left:-100px;
- background:radial-gradient(circle,#b47aff33,transparent 70%);
-}
-.intro{position:relative;z-index:2;color:var(--gold);font-size:13px;letter-spacing:2px}
-h1{
- position:relative;z-index:2;
- font-size:clamp(65px,14vw,115px);
- font-weight:800;line-height:1.6;
- background:linear-gradient(120deg,#fff,#ff9ccc,#e3baff,#ffe3a7,#fff);
- background-size:300%;
- color:transparent;background-clip:text;
- -webkit-background-clip:text;
- animation:shine 6s linear infinite;
- text-shadow:0 0 35px #ff9ccc25;
-}
-@keyframes shine{to{background-position:300%}}
 
-.subtitle{position:relative;z-index:2;color:#e8d8f0;font-weight:300;font-size:16px}
-.divider{
- position:relative;z-index:2;
- display:flex;align-items:center;justify-content:center;
- gap:15px;margin:30px 0;color:var(--pink);font-size:25px;
-}
-.divider span{width:65px;height:1px;background:linear-gradient(90deg,transparent,var(--pink))}
-.poem{
- position:relative;z-index:2;
- max-width:570px;margin:auto;padding:25px 15px;
- border:1px solid #ffffff16;border-radius:22px;
- background:#ffffff09;
- line-height:2.7;font-size:17px;font-weight:300;
- color:#f9eafa;
-}
-.poem strong{color:#ffc9e4;font-weight:700}
-
-.buttons{
- position:relative;z-index:3;
- display:flex;justify-content:center;
- flex-wrap:wrap;gap:12px;margin-top:30px;
-}
-button{
- font-family:inherit;font-size:13px;font-weight:600;
- color:white;padding:13px 22px;
- border-radius:40px;border:1px solid #ffffff35;
- background:#ffffff13;cursor:pointer;
- transition:.3s;
-}
-button:hover{transform:translateY(-4px);box-shadow:0 10px 30px #ff91c533}
-.primary{
- color:#35152c;border:0;
- background:linear-gradient(120deg,#ffd1e9,#dcbaff);
+@keyframes twinkle{
+ from{opacity:.3}
+ to{opacity:1}
 }
 
 .moon{
- position:fixed;top:15%;right:8%;
- font-size:45px;color:#ffe8b6;
- filter:drop-shadow(0 0 20px #ffe8b6aa);
- animation:moon 5s ease-in-out infinite;
+ position:fixed;
+ top:8%;
+ right:12%;
+ width:75px;
+ height:75px;
+ border-radius:50%;
+ background:#ffe5fa;
+ box-shadow:0 0 35px #ffb8ed,0 0 90px #e85acb;
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ width:min(90%,650px);
+ padding:55px 20px;
+ border:1px solid #ffffff25;
+ border-radius:30px;
+ background:#ffffff0b;
+ backdrop-filter:blur(12px);
+ box-shadow:0 0 60px #c52c9a22;
+}
+
+.small{
+ color:#e8b6db;
+ letter-spacing:4px;
+ font-size:12px;
+}
+
+h1{
+ font-size:clamp(75px,19vw,130px);
+ margin:28px 0;
+ color:#fff0fa;
+ text-shadow:0 0 12px #ff9de6,
+ 0 0 40px #ff43c8,0 0 90px #b52aff;
+ cursor:pointer;
+ transition:.4s;
+}
+
+h1:hover{
+ transform:scale(1.1);
+ text-shadow:0 0 25px #fff,0 0 70px #ff43c8;
+}
+
+.poem{
+ color:#f2d9ec;
+ line-height:2.4;
+ font-size:15px;
+ margin:15px auto 25px;
+}
+
+button{
+ border:1px solid #ffb7e7;
+ background:#ffffff12;
+ color:white;
+ padding:13px 20px;
+ border-radius:30px;
+ margin:6px;
+ cursor:pointer;
+ font-size:13px;
+ transition:.3s;
+}
+
+button:hover{
+ background:#d83ca2;
+ box-shadow:0 0 25px #ff65d1;
+}
+
+.hint{
+ font-size:11px;
+ color:#c9a8c5;
+ margin-top:17px;
+}
+
+.flower{
+ position:fixed;
+ font-size:24px;
  pointer-events:none;
+ animation:float 8s linear infinite;
+ opacity:.8;
 }
-@keyframes moon{50%{transform:translateY(-15px) rotate(10deg)}}
 
-.orbit{
- position:fixed;top:20%;left:8%;
- width:130px;height:130px;border:1px solid #ffb6dc44;
- border-radius:50%;transform:rotateX(65deg);
- animation:orbit 12s linear infinite;pointer-events:none;
-}
-@keyframes orbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
-
-.floating{
- position:fixed;z-index:1;pointer-events:none;
- animation:float 12s linear forwards;
- filter:drop-shadow(0 0 9px #ff9ccc88);
-}
 @keyframes float{
- 0%{transform:translateY(110vh) rotate(0);opacity:0}
- 10%{opacity:1}
- 90%{opacity:.7}
- 100%{transform:translateY(-15vh) rotate(360deg);opacity:0}
+ 0%{transform:translateY(110vh) rotate(0)}
+ 100%{transform:translateY(-15vh) rotate(360deg)}
 }
 
-.heart{animation:heart 1.5s infinite}
-@keyframes heart{50%{transform:scale(1.3)}}
+/* صفحه انفجار نام مهسا */
 
-footer{
- text-align:center;color:#aa91bd;
- font-size:12px;margin-top:20px;letter-spacing:1px;
+#magic{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(circle,#64164e,#170821 65%,#03020a);
+ overflow:hidden;
 }
-footer span{color:var(--pink)}
 
-@media(max-width:600px){
- .wrapper{padding:18px 12px}
- .hero{min-height:75vh}
- .card{padding:50px 15px;border-radius:27px}
- .poem{font-size:15px;line-height:2.5;padding:18px 12px}
- .moon{font-size:28px;top:10%;right:4%}
- .orbit{width:80px;height:80px;top:10%;left:4%}
- .label{font-size:9px}
+#magic.show{
+ display:flex;
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important}
+
+.letters{
+ font-size:clamp(80px,22vw,150px);
+ font-weight:bold;
+ color:white;
+ text-shadow:
+ 0 0 25px #ff8cdd,
+ 0 0 65px #ff39c5,
+ 0 0 110px #ff00a8;
+ opacity:0;
+ transform:scale(.1) rotate(-180deg);
+ animation:letterPop 1.5s .3s forwards;
 }
+
+@keyframes letterPop{
+ 0%{
+  opacity:0;
+  transform:scale(.1) rotate(-180deg);
+  filter:blur(20px);
+ }
+ 55%{
+  opacity:1;
+  transform:scale(1.5) rotate(12deg);
+  filter:blur(0);
+ }
+ 75%{
+  transform:scale(.85) rotate(-5deg);
+ }
+ 100%{
+  opacity:1;
+  transform:scale(1) rotate(0);
+ }
+}
+
+.bigHeart{
+ font-size:85px;
+ margin-top:25px;
+ opacity:0;
+ animation:heart .8s 1.8s forwards;
+ filter:drop-shadow(0 0 25px #ff54d2);
+}
+
+@keyframes heart{
+ to{
+  opacity:1;
+  transform:scale(1.2);
+ }
+}
+
+.particle{
+ position:fixed;
+ left:50%;
+ top:50%;
+ font-size:24px;
+ pointer-events:none;
+ animation:burst 2.5s ease-out forwards;
+}
+
+@keyframes burst{
+ from{
+  transform:translate(0,0) scale(.2);
+  opacity:1;
+ }
+ to{
+  transform:translate(var(--x),var(--y)) rotate(500deg) scale(1.5);
+  opacity:0;
+ }
+}
+
+.close{
+ position:absolute;
+ bottom:35px;
+}
+
 </style>
 </head>
 
 <body>
 
-<audio id="music" loop preload="auto">
- <source src="./music.mp3" type="audio/mpeg">
-</audio>
+<div class="stars"></div>
+<div class="moon"></div>
 
-<div id="stars"></div>
-<div class="glow glow1"></div>
-<div class="glow glow2"></div>
-<div class="moon">☾</div>
-<div class="orbit"></div>
+<div class="container">
 
-<div class="wrapper">
-<header>
- <div class="logo">مـهــســا ♡</div>
- <div class="label">✧ دنیای جادویی مهسا ✧</div>
-</header>
+ <div class="small">✦ A LITTLE WORLD OF MAGIC ✦</div>
 
-<main class="hero">
-<section class="card" id="card">
-
- <div class="intro">✧ به دنیای زیبای مهسا خوش آمدی ✧</div>
-
- <h1>مهسا</h1>
-
- <div class="subtitle">یک نام، هزاران حس زیبا...</div>
-
- <div class="divider">
-  <span></span>
-  <div class="heart">♡</div>
-  <span></span>
- </div>
+ <h1 onclick="startMagic()">مهسا</h1>
 
  <div class="poem">
-  مهسا...
-  <br>
-  مثل ماه، آرام و روشن،
-  <br>
-  مثل ستاره، درخشان در دل شب؛
-  <br>
-  میان هزاران قصه و هزاران خیال،
-  <br>
-  <strong>نام تو زیباترین شعر این شب است.</strong>
-  <br>
-  ✨ یک دنیا زیبایی در یک نام ✨
+  بعضی نام‌ها فقط یک نام نیستند؛<br>
+  دنیایی از زیبایی و خاطره‌اند...<br>
+  و مهسا، یکی از همان نام‌هاست. ✨
  </div>
 
- <div class="buttons">
-  <button class="primary" id="voice">♡ شنیدن نام مهسا</button>
-  <button id="musicBtn">♫ پخش موزیک</button>
-  <button id="magic">✨ جادوی بیشتر</button>
+ <button onclick="toggleMusic()">♫ پخش / توقف موزیک</button>
+
+ <button onclick="playVoice()">♡ شنیدن نام مهسا</button>
+
+ <button onclick="startMagic()">✧ جادوی نام ✧</button>
+
+ <div class="hint">
+  برای دیدن جادوی نام، روی مهسا کلیک کن
  </div>
 
-</section>
-</main>
+</div>
 
-<footer>
- <span>✦</span> ساخته‌شده با جادوی خیال <span>♡</span> مهسا <span>✦</span>
-</footer>
+<audio id="music" loop src="./music.mp3"></audio>
+<audio id="voice" src="./mahsa-voice.mp3"></audio>
+
+<div id="magic">
+
+ <div class="small">✦ A NAME FULL OF MAGIC ✦</div>
+
+ <!-- نام بدون فاصله -->
+ <div class="letters">مهسا</div>
+
+ <div class="bigHeart">💗</div>
+
+ <button class="close" onclick="closeMagic()">
+  بازگشت ✧
+ </button>
+
 </div>
 
 <script>
-/* ستاره‌ها */
-const stars=document.getElementById("stars");
-for(let i=0;i<110;i++){
- const s=document.createElement("div");
- s.className="star";
- s.style.left=Math.random()*100+"%";
- s.style.top=Math.random()*100+"%";
- s.style.animationDelay=Math.random()*4+"s";
- s.style.animationDuration=(2+Math.random()*4)+"s";
- const size=1+Math.random()*3;
- s.style.width=size+"px";s.style.height=size+"px";
- stars.appendChild(s);
-}
 
-/* گل و پروانه */
-const symbols=["🌸","🦋","✨","🌷","♡","🌺","💫","🌼"];
-function floatItem(){
- const el=document.createElement("div");
- el.className="floating";
- el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
- el.style.left=Math.random()*100+"%";
- el.style.fontSize=(15+Math.random()*20)+"px";
- el.style.animationDuration=(8+Math.random()*12)+"s";
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),21000);
-}
-setInterval(floatItem,700);
-
-/* موزیک */
 const music=document.getElementById("music");
-const musicBtn=document.getElementById("musicBtn");
-music.volume=.28;
+const voice=document.getElementById("voice");
+const magic=document.getElementById("magic");
 
-async function playMusic(){
- try{
-  await music.play();
-  musicBtn.textContent="♫ توقف موزیک";
- }catch(e){
-  musicBtn.textContent="♫ پخش موزیک";
+function toggleMusic(){
+ if(music.paused){
+  music.play().catch(()=>{
+   alert("برای پخش موزیک دوباره کلیک کن.");
+  });
+ }else{
+  music.pause();
  }
 }
-musicBtn.addEventListener("click",()=>{
- if(music.paused)playMusic();
- else{
-  music.pause();
-  musicBtn.textContent="♫ پخش موزیک";
- }
-});
 
-/* صدای فانتزی */
-document.getElementById("voice").addEventListener("click",()=>{
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance("سلام مهسا");
- msg.lang="fa-IR";
- msg.rate=.82;
- msg.pitch=1.5;
- msg.volume=1;
- speechSynthesis.speak(msg);
-});
+function playVoice(){
+ voice.currentTime=0;
+ voice.play().catch(()=>{
+  alert("فایل mahsa-voice.mp3 را کنار index.html آپلود کن.");
+ });
+}
 
-/* جادوی بیشتر */
-document.getElementById("magic").addEventListener("click",()=>{
- for(let i=0;i<35;i++){
-  setTimeout(floatItem,i*60);
- }
- const card=document.getElementById("card");
- card.animate([
-  {transform:"scale(1)"},
-  {transform:"scale(1.025)"},
-  {transform:"scale(1)"}
- ],{duration:700});
-});
+function startMagic(){
 
-/* شروع موزیک با اولین لمس */
-document.addEventListener("pointerdown",()=>{
- if(music.paused)playMusic();
-},{once:true});
+ magic.classList.remove("show");
+ void magic.offsetWidth;
+ magic.classList.add("show");
 
-/* افکت سه‌بعدی کارت */
-const card=document.getElementById("card");
-card.addEventListener("pointermove",e=>{
- if(innerWidth<700)return;
- const r=card.getBoundingClientRect();
- const x=(e.clientX-r.left)/r.width;
- const y=(e.clientY-r.top)/r.height;
- card.style.transform=`rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*7}deg)`;
-});
-card.addEventListener("pointerleave",()=>{
- card.style.transform="rotateX(0) rotateY(0)";
-});
+ setTimeout(()=>{
+
+  const symbols=["💗","✨","🌸","🦋","⭐","💕","💫"];
+
+  for(let i=0;i<100;i++){
+
+   const p=document.createElement("div");
+
+   p.className="particle";
+
+   p.textContent=symbols[
+    Math.floor(Math.random()*symbols.length)
+   ];
+
+   p.style.setProperty(
+    "--x",(Math.random()*1000-500)+"px"
+   );
+
+   p.style.setProperty(
+    "--y",(Math.random()*1000-500)+"px"
+   );
+
+   magic.appendChild(p);
+
+   setTimeout(()=>p.remove(),2700);
+  }
+
+ },1200);
+
+}
+
+function closeMagic(){
+ magic.classList.remove("show");
+}
+
+for(let i=0;i<22;i++){
+
+ const f=document.createElement("div");
+
+ f.className="flower";
+
+ f.textContent=["🌸","✨","🦋"][i%3];
+
+ f.style.left=Math.random()*100+"%";
+
+ f.style.animationDelay=Math.random()*8+"s";
+
+ f.style.animationDuration=(6+Math.random()*8)+"s";
+
+ document.body.appendChild(f);
+}
+
 </script>
 
 </body>
